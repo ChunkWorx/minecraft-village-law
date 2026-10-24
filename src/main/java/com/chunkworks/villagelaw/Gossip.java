@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later */
 package com.chunkworks.villagelaw;
 
 import com.chunkworks.villagelaw.compat.GuardVillagersCompat;
@@ -9,7 +9,7 @@ import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.entity.npc.Villager;
 import java.util.UUID;
 
-/** Forgiving a player who paid (Rusty's call): every villager and guard in the village's vicinity
+/** Forgiving a player who paid: every villager and guard in the village's vicinity
  * forgets the bad things it has heard about that player, and only that player. Thief's crimes and
  * a hurt villager are remembered as major and minor negative gossip; Guard Villagers' guards keep
  * gossip of their own, picked up from the villagers, and attack on it. */

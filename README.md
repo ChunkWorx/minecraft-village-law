@@ -5,7 +5,7 @@ addon for **Minecraft 1.21.1 / NeoForge 21.1.248**. Village guards keep the law 
 Skyrim's do. A guard who sees you commit a crime doesn't attack. He runs over and stops you with
 a choice: **pay the fine**, or **leave within 60 seconds and stay away for two days**.
 
-By Rusty Shackleford and nfx, AGPL-3.0-or-later.
+By Chunkworks, AGPL-3.0-or-later.
 
 ## What happens
 
