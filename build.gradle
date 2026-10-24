@@ -89,6 +89,9 @@ neoForge.runs.matching { !(it.name in ['gameTestServer', 'photoBooth']) }.config
 }
 // The gametest run's classpath gets main's dependencies (Carried among them) as well as its classes.
 configurations { gametestImplementation.extendsFrom implementation }
+// The gametest server's Backpacks+: the sibling repo's current build. `files` drops a jar that is not there
+// without a word, and the bag tests then run bagless, so the run stops instead (runGameTestServer below).
+def backpacksJar = file('../minecraft-backpacks-plus/build/libs/backpacksplus-0.9.0.jar')
 dependencies {
     // Carried: a fine is counted and taken from everything the player carries, their bags included.
     // Nested, as every consumer nests it; `./gradlew publishToMavenLocal` in minecraft-carried first.
@@ -116,7 +119,7 @@ dependencies {
     gametestRuntimeOnly villageDeed
     gametestRuntimeOnly guardVillagers
     // Backpacks+ on the gametest server only, so a fine is proven paid out of a real bag; never bundled.
-    gametestRuntimeOnly files('../minecraft-backpacks-plus/build/libs/backpacksplus-0.7.0.jar')
+    gametestRuntimeOnly files(backpacksJar)
 }
 tasks.named('test', Test) { useJUnitPlatform() }
 jar { from sourceSets.domain.output }
@@ -145,4 +148,8 @@ tasks.named('prepareBoothWorld') { mustRunAfter 'runGameTestServer' }
 tasks.named('check') {
     if (!project.hasProperty('skipGameTests')) dependsOn 'runGameTestServer'
     if (!project.hasProperty('skipBooth')) dependsOn 'runPhotoBooth'
+}
+
+tasks.named('runGameTestServer') { task ->
+    task.doFirst { if (!backpacksJar.exists()) throw new GradleException("Backpacks+ is missing at ${backpacksJar}: build minecraft-backpacks-plus first") }
 }
